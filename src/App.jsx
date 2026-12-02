@@ -25,6 +25,8 @@ function App() {
     { id: 10, name: "Zainab", age: 20, grade: "B", score: 55 },
     { id: 11, name: "Omar", age: 21, grade: "C", score: 35 },
     { id: 12, name: "Khalid", age: 23, grade: "A", score: 85 },
+     { id: 12, name: "Rahman", age: 26, grade: "A", score: 87 },
+      { id: 12, name: "Asadullah", age: 29, grade: "B", score: 66},
   ]);
 
 
