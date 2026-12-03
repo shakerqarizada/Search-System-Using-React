@@ -1,5 +1,6 @@
 import "./App.css";
 import { useMemo, useState } from "react";
+import Buttons from "./Components/Buttons.jsx";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -26,6 +27,10 @@ function App() {
     });
   }, [search, students]);
 
+  const clearSearch = () => {
+    setSearch("");
+  };
+
   return (
     <>
       <div className="min-h-screen bg-gray-100 p-6">
@@ -33,15 +38,19 @@ function App() {
           <h1 className="text-2xl font-bold mb-6 text-center">
             Student Search App
           </h1>
+
           <input
             type="text"
             placeholder="Search students..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg p-3 mb-6 focus:ring-2 ring-green-400 outline-none "
+            className="w-full border border-gray-300 rounded-lg p-3 mb-6 focus:ring-2 ring-green-400 outline-none"
           />
+          <Buttons onClear={clearSearch} />
+
           <h2 className="font-semibold mb-3">
-            Students ({filteredStudents.length})
+            Students{" "}
+            <span className="text-green-600">({filteredStudents.length})</span>
           </h2>
 
           <div>
@@ -49,6 +58,7 @@ function App() {
               <div key={index}>{student}</div>
             ))}
           </div>
+
           {filteredStudents.length === 0 && (
             <div className="rounded-lg bg-red-200 p-6">
               <p className="text-red-500">No students found</p>
