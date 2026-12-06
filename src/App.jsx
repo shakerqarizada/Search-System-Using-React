@@ -156,10 +156,10 @@ function App() {
           </div>
 
 
-          <div className="bg-yellow-100 p-5 rounded-xl text-center">
+          <div className="bg-amber-400 p-5 rounded-xl text-center">
             <h2 className="font-semibold">Highest Score</h2>
 
-            <p className="text-3xl font-bold text-yellow-700">
+            <p className="text-5xl font-bold text-yellow-700">
               {statistics.highestScore}
             </p>
           </div>
