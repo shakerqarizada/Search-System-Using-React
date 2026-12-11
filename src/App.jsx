@@ -1,5 +1,6 @@
 import "./App.css";
 import { useMemo, useState } from "react";
+import Buttons from "./Components/Buttons.jsx";
 
 function App() {
 
@@ -123,109 +124,43 @@ function App() {
   }, [students]);
 
 
+  const clearSearch = () => {
+    setSearch("");
+  };
+
   return (
+    <>
+      <div className="min-h-screen bg-gray-100 p-6">
+        <div className="bg-white rounded-2xl shadow-lg p-6">
+          <h1 className="text-2xl font-bold mb-6 text-center">
+            Student Search App
+          </h1>
 
-    <div className="min-h-screen bg-gray-100 p-6">
+          <input
+            type="text"
+            placeholder="Search students..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg p-3 mb-6 focus:ring-2 ring-green-400 outline-none"
+          />
+          <Buttons onClear={clearSearch} />
 
-      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg p-6">
+          <h2 className="font-semibold mb-3">
+            Students{" "}
+            <span className="text-green-600">({filteredStudents.length})</span>
+          </h2>
 
-        <h1 className="text-3xl font-bold text-center text-green-700 mb-8">
-          Student Management System
-        </h1>
-
-
-        {/* n_o Statistics Dashboard */}
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-
-          <div className="bg-blue-100 p-5 rounded-xl text-center">
-            <h2 className="font-semibold">Total Students</h2>
-
-            <p className="text-3xl font-bold text-blue-700">
-              {statistics.totalStudents}
-            </p>
+          <div>
+            {filteredStudents.map((student, index) => (
+              <div key={index}>{student}</div>
+            ))}
           </div>
 
-
-          <div className="bg-green-100 p-5 rounded-xl text-center">
-            <h2 className="font-semibold">Average Score</h2>
-
-            <p className="text-3xl font-bold text-green-700">
-              {statistics.averageScore.toFixed(2)}
-            </p>
-          </div>
-
-
-          <div className="bg-amber-400 p-5 rounded-xl text-center">
-            <h2 className="font-semibold">Highest Score</h2>
-
-            <p className="text-5xl font-bold text-yellow-700">
-              {statistics.highestScore}
-            </p>
-          </div>
-
-
-          <div className="bg-purple-100 p-5 rounded-xl text-center">
-            <h2 className="font-semibold">Passed Students</h2>
-
-            <p className="text-3xl font-bold text-purple-700">
-              {statistics.passedStudents}
-            </p>
-          </div>
-
-        </div>
-
-
-        {/* O Search Input */}
-
-        <input
-          type="text"
-          placeholder="Search students..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg p-3 mb-5 focus:ring-2 ring-green-400 outline-none"
-        />
-
-
-        {/* n_O Grade Filtering Dropdown */}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-
-          <select
-            value={grade}
-            onChange={(e) => setGrade(e.target.value)}
-            className="border border-gray-300 rounded-lg p-3"
-          >
-
-            <option value="All Grades">All Grades</option>
-
-            <option value="A">Grade A</option>
-
-            <option value="B">Grade B</option>
-
-            <option value="C">Grade C</option>
-
-          </select>
-
-
-          {/* n_c Sorting Dropdown */}
-
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="border border-gray-300 rounded-lg p-3"
-          >
-
-            <option value="default">Default Order</option>
-
-            <option value="name">Name (A-Z)</option>
-
-            <option value="high">Score (Highest to Lowest)</option>
-
-            <option value="low">Score (Lowest to Highest)</option>
-
-          </select>
-
+          {filteredStudents.length === 0 && (
+            <div className="rounded-lg bg-red-200 p-6">
+              <p className="text-red-500">No students found</p>
+            </div>
+          )}
         </div>
 
 
